@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en" x-data="{ lang: 'en', theme: 'dark', mobileMenuOpen: false }" :dir="lang === 'ar' ? 'rtl' : 'ltr'" :class="theme === 'dark' ? 'dark scroll-smooth' : 'scroll-smooth'">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title x-text="lang === 'en' ? 'IronPulse | Online Fitness Coaching' : 'آيرون بالس | تدريب لياقة بدنية أونلاين'">IronPulse | Online Fitness Coaching</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Alpine.js & Tailwind CSS -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        iron: {
+                            black: '#000000',
+                            gray: '#1A1A1A',
+                            red: '#FF0000',
+                            light: '#F9FAFB'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        [x-cloak] { display: none !important; }
+        /* Glowing text & border effects */
+        .neon-text { text-shadow: 0 0 10px rgba(255,0,0,0.8); }
+        .neon-border { box-shadow: 0 0 15px rgba(255,0,0,0.6); }
+    </style>
+</head>
+<body class="bg-white dark:bg-iron-black text-gray-900 dark:text-white font-sans transition-colors duration-300">
+
+    <!-- 1. Navigation -->
+    <nav class="fixed w-full z-50 bg-white/90 dark:bg-iron-black/90 backdrop-blur-sm border-b border-gray-200 dark:border-iron-gray transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" @click="window.scrollTo(0,0)">
+                    <span class="text-3xl font-black tracking-tighter">
+                        IRON<span class="text-iron-red neon-text">PULSE</span>
+                    </span>
+                </div>
+                
+                <!-- Desktop Links -->
+                <div class="hidden md:flex items-center space-x-8 rtl:space-x-reverse font-semibold">
+                    <a href="#about" class="hover:text-iron-red transition-colors">
+                        <span x-show="lang === 'en'">About</span>
+                        <span x-show="lang === 'ar'" x-cloak>من نحن</span>
+                    </a>
+                    <a href="#process" class="hover:text-iron-red transition-colors">
+                        <span x-show="lang === 'en'">Process</span>
+                        <span x-show="lang === 'ar'" x-cloak>الخطوات</span>
+                    </a>
+                    <a href="#packages" class="hover:text-iron-red transition-colors">
+                        <span x-show="lang === 'en'">Packages</span>
+                        <span x-show="lang === 'ar'" x-cloak>الباقات</span>
+                    </a>
+                    <a href="#faq" class="hover:text-iron-red transition-colors">
+                        <span x-show="lang === 'en'">FAQ</span>
+                        <span x-show="lang === 'ar'" x-cloak>الأسئلة</span>
+                    </a>
+                </div>
+
+                <!-- Toggles -->
+                <div class="flex items-center space-x-4 rtl:space-x-reverse">
+                    <!-- EN/AR Toggle -->
+                    <button @click="lang = lang === 'en' ? 'ar' : 'en'" class="px-3 py-1 rounded border border-gray-300 dark:border-gray-600 hover:border-iron-red dark:hover:border-iron-red transition-colors font-bold text-sm">
+                        <span x-show="lang === 'en'">عربي</span>
+                        <span x-show="lang === 'ar'" x-cloak>EN</span>
+                    </button>
+                    <!-- Theme Toggle -->
+                    <button @click="theme = theme === 'dark' ? 'light' : 'dark'" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-iron-gray transition-colors">
+                        <!-- Sun Icon -->
+                        <svg x-show="theme === 'dark'" class="w-6 h-6 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" x-cloak><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                        <!-- Moon Icon -->
+                        <svg x-show="theme === 'light'" class="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24" x-cloak><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden min-h-[90vh] flex items-center">
+        <!-- Background Placeholder -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2000&auto=format&fit=crop" alt="Gym Background" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black/70 dark:bg-black/80"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-5xl md:text-7xl font-black text-white mb-6 uppercase tracking-tight">
+                <span x-show="lang === 'en'">Transform Your Physique<br>with <span class="text-iron-red neon-text">IronPulse</span></span>
+                <span x-show="lang === 'ar'" x-cloak>غيّر شكل جسمك<br>مع <span class="text-iron-red neon-text">آيرون بالس</span></span>
+            </h1>
+            <p class="mt-4 text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto mb-10">
+                <span x-show="lang === 'en'">Expert online coaching, science-backed plans, and undeniable results.</span>
+                <span x-show="lang === 'ar'" x-cloak>تدريب أونلاين احترافي، خطط مبنية على أسس علمية، ونتائج مضمونة.</span>
+            </p>
+            <a href="#packages" class="inline-block bg-iron-red hover:bg-red-700 text-white font-bold text-lg md:text-xl py-4 px-10 rounded-full transition-all duration-300 transform hover:scale-105 shadow-[0_0_20px_rgba(255,0,0,0.4)]">
+                <span x-show="lang === 'en'">Start Now</span>
+                <span x-show="lang === 'ar'" x-cloak>ابدأ الآن</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- 3. Why Choose Us -->
+    <section id="about" class="py-20 bg-gray-50 dark:bg-iron-gray transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black uppercase">
+                    <span x-show="lang === 'en'">Why Choose <span class="text-iron-red">Us</span></span>
+                    <span x-show="lang === 'ar'" x-cloak>لماذا <span class="text-iron-red">نحن</span></span>
+                </h2>
+                <div class="w-24 h-1 bg-iron-red mx-auto mt-4 rounded"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Feature 1 -->
+                <div class="bg-white dark:bg-iron-black p-8 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-800 hover:border-iron-red dark:hover:border-iron-red transition-all duration-300">
+                    <div class="w-16 h-16 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center mb-6 text-iron-red mx-auto md:mx-0">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-center md:rtl:text-right md:ltr:text-left">
+                        <span x-show="lang === 'en'">Science-based Plans</span>
+                        <span x-show="lang === 'ar'" x-cloak>خطط مبنية على أسس علمية</span>
+                    </h3>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-white dark:bg-iron-black p-8 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-800 hover:border-iron-red dark:hover:border-iron-red transition-all duration-300">
+                    <div class="w-16 h-16 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center mb-6 text-iron-red mx-auto md:mx-0">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-center md:rtl:text-right md:ltr:text-left">
+                        <span x-show="lang === 'en'">Flexible Dieting</span>
+                        <span x-show="lang === 'ar'" x-cloak>مرونة في الدايت بدون حرمان</span>
+                    </h3>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-white dark:bg-iron-black p-8 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-800 hover:border-iron-red dark:hover:border-iron-red transition-all duration-300">
+                    <div class="w-16 h-16 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center mb-6 text-iron-red mx-auto md:mx-0">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-center md:rtl:text-right md:ltr:text-left">
+                        <span x-show="lang === 'en'">Continuous Support</span>
+                        <span x-show="lang === 'ar'" x-cloak>دعم ومتابعة مستمرة</span>
+                    </h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. How It Works -->
+    <section id="process" class="py-20 dark:bg-iron-black bg-white transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black uppercase">
+                    <span x-show="lang === 'en'">How It <span class="text-iron-red">Works</span></span>
+                    <span x-show="lang === 'ar'" x-cloak>خطوات <span class="text-iron-red">الاشتراك</span></span>
+                </h2>
+                <div class="w-24 h-1 bg-iron-red mx-auto mt-4 rounded"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Step 1 -->
+                <div class="text-center relative">
+                    <div class="w-20 h-20 bg-iron-red text-white text-3xl font-black rounded-full flex items-center justify-center mx-auto mb-6 z-10 relative neon-border">1</div>
+                    <h3 class="text-xl font-bold mb-2">
+                        <span x-show="lang === 'en'">Choose Package</span>
+                        <span x-show="lang === 'ar'" x-cloak>اختر الباقة المناسبة</span>
+                    </h3>
+                </div>
+                <!-- Step 2 -->
+                <div class="text-center relative">
+                    <div class="w-20 h-20 bg-gray-200 dark:bg-iron-gray text-gray-800 dark:text-white text-3xl font-black rounded-full flex items-center justify-center mx-auto mb-6 z-10 relative">2</div>
+                    <h3 class="text-xl font-bold mb-2">
+                        <span x-show="lang === 'en'">Fill Assessment</span>
+                        <span x-show="lang === 'ar'" x-cloak>املأ استمارة التقييم</span>
+                    </h3>
+                </div>
+                <!-- Step 3 -->
+                <div class="text-center relative">
+                    <div class="w-20 h-20 bg-gray-200 dark:bg-iron-gray text-gray-800 dark:text-white text-3xl font-black rounded-full flex items-center justify-center mx-auto mb-6 z-10 relative">3</div>
+                    <h3 class="text-xl font-bold mb-2">
+                        <span x-show="lang === 'en'">Get Your Plan</span>
+                        <span x-show="lang === 'ar'" x-cloak>استلم خطتك التدريبية</span>
+                    </h3>
+                </div>
+                <!-- Step 4 -->
+                <div class="text-center relative">
+                    <div class="w-20 h-20 bg-gray-200 dark:bg-iron-gray text-gray-800 dark:text-white text-3xl font-black rounded-full flex items-center justify-center mx-auto mb-6 z-10 relative">4</div>
+                    <h3 class="text-xl font-bold mb-2">
+                        <span x-show="lang === 'en'">Crush Goals</span>
+                        <span x-show="lang === 'ar'" x-cloak>ابدأ رحلة التغيير</span>
+                    </h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Pricing & Packages -->
+    <section id="packages" class="py-20 bg-gray-50 dark:bg-iron-gray transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black uppercase">
+                    <span x-show="lang === 'en'">Pricing & <span class="text-iron-red">Packages</span></span>
+                    <span x-show="lang === 'ar'" x-cloak>أسعار <span class="text-iron-red">الباقات</span></span>
+                </h2>
+                <div class="w-24 h-1 bg-iron-red mx-auto mt-4 rounded"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+                
+                <!-- Economy Card -->
+                <div class="bg-white dark:bg-iron-black rounded-2xl p-8 shadow-lg border border-gray-200 dark:border-gray-800">
+                    <h3 class="text-2xl font-black uppercase mb-4 text-gray-600 dark:text-gray-400">
+                        <span x-show="lang === 'en'">Economy</span>
+                        <span x-show="lang === 'ar'" x-cloak>الاقتصادية</span>
+                    </h3>
+                    <div class="text-4xl font-black mb-8">
+                        <span x-show="lang === 'en'">200 EGP</span>
+                        <span x-show="lang === 'ar'" x-cloak>٢٠٠ ج.م</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-sm md:text-base">
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-iron-red shrink-0 mr-2 rtl:mr-0 rtl:ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span x-show="lang === 'en'">Calculated diet (one-time)</span>
+                            <span x-show="lang === 'ar'" x-cloak>نظام غذائي محسوب السعرات (مرة واحدة)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-iron-red shrink-0 mr-2 rtl:mr-0 rtl:ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span x-show="lang === 'en'">Targeted workout (one-time)</span>
+                            <span x-show="lang === 'ar'" x-cloak>جدول تمارين (مرة واحدة)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-iron-red shrink-0 mr-2 rtl:mr-0 rtl:ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span x-show="lang === 'en'">Food alternatives</span>
+                            <span x-show="lang === 'ar'" x-cloak>قائمة بدائل للأكل</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-iron-red shrink-0 mr-2 rtl:mr-0 rtl:ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span x-show="lang === 'en'">Exercise tutorials</span>
+                            <span x-show="lang === 'ar'" x-cloak>فيديوهات شرح</span>
+                        </li>
+                        <li class="flex items-start opacity-50">
+                            <svg class="w-6 h-6 text-gray-500 shrink-0 mr-2 rtl:mr-0 rtl:ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                            <span x-show="lang === 'en'">No personal follow-up</span>
+                            <span x-show="lang === 'ar'" x-cloak>لا يوجد متابعة شخصية</span>
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/201552526040?text=Hello,%20I%20am%20interested%20in%20the%20Economy%20Package" target="_blank" class="block w-full py-3 text-center border-2 border-gray-300 dark:border-gray-600 hover:border-iron-red dark:hover:border-iron-red rounded-lg font-bold transition-colors">
+                        <span x-show="lang === 'en'">Choose Plan</span>
+                        <span x-show="lang === 'ar'" x-cloak>اختر الباقة</span>
+                    </a>
+                </div>
+
+                <!-- Standard Card (Popular) -->
+                <div class="bg-white dark:bg-iron-black rounded-2xl p-8 shadow-2xl border-2 border-gray-300 dark:border-gray-500 transform lg:-translate-y-4 relative">
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-gray-800 text-white px-4 py-1 rounded-full text-sm font-bold tracking-wide">
+                        <span x-show="lang === 'en'">POPULAR</span>
+                        <span x-show="lang === 'ar'" x-cloak>الأكثر طلباً</span>
+                    </div>
+                    <h3 class="text-2xl font-black uppercase mb-4 text-iron-red">
+                        <span x-show="lang === 'en'">Standard</span>
+                        <span x-show="lang === 'ar'" x-cloak>المتوسطة</span>
+                    </h3>
+                    <div class="text-4xl font-black mb-8">
+                        <span x-show="lang === 'en'">600 EGP</span>
+                        <span x-show="lang === 'ar'" x-cloak>٦٠٠ ج.م</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-sm md:text-base">
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-iron-red shrink-0 mr-2 rtl:mr-0 rtl:ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span x-show="lang === 'en'">Economy features</span>
+                            <span x-show="lang === 'ar'" x-cloak>كل ما في الاقتصادية</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-iron-red shrink-0 mr-2 rtl:mr-0 rtl:ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span x-show="lang === 'en'">Periodic adjustments</span>
+                            <span x-show="lang === 'ar'" x-cloak>تعديل دوري حسب النتائج</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-iron-red shrink-0 mr-2 rtl:mr-0 rtl:ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span x-show="lang === 'en'">Weekly WhatsApp evaluation</span>
+                            <span x-show="lang === 'ar'" x-cloak>تقييم أسبوعي واتساب</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-iron-red shrink-0 mr-2 rtl:mr-0 rtl:ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span x-show="lang === 'en'">Response in 24-48h</span>
+                            <span x-show="lang === 'ar'" x-cloak>الرد خلال ٢٤-٤٨ ساعة</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-iron-red shrink-0 mr-2 rtl:mr-0 rtl:ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span x-show="lang === 'en'">Supplement advice</span>
+                            <span x-show="lang === 'ar'" x-cloak>نصائح مكملات</span>
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/201552526040?text=Hello,%20I%20am%20interested%20in%20the%20Standard%20Package" target="_blank" class="block w-full py-3 text-center bg-gray-800 hover:bg-gray-900 dark:bg-white dark:text-iron-black dark:hover:bg-gray-200 text-white rounded-lg font-bold transition-colors">
+                        <span x-show="lang === 'en'">Choose Plan</span>
+                        <span x-show="lang === 'ar'" x-cloak>اختر الباقة</span>
+                    </a>
+                </div>
+
+                <!-- VIP Card (Glowing) -->
+                <div class="bg-white dark:bg-iron-black rounded-2xl p-8 shadow-lg border-2 border-iron-red neon-border relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-16 h-16 bg-iron-red flex items-center justify-center transform translate-x-1/2 -translate-y-1/2 rotate-45 z-0"></div>
+                    <h3 class="text-2xl font-black uppercase mb-4 text-iron-red relative z-10">
+                        <span x-show="lang === 'en'">VIP</span>
+                        <span x-show="lang === 'ar'" x-cloak>الـ VIP</span>
+                    </h3>
+                    <div class="text-4xl font-black mb-8 relative z-10">
+                        <span x-show="lang === 'en'">1300 EGP</span>
+                        <span x-show="lang === 'ar'" x-cloak>١٣٠٠ ج.م</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-sm md:text-base relative z-10">
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-iron-red shrink-0 mr-2 rtl:mr-0 rtl:ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span x-show="lang === 'en'">All above + full customization</span>
+                            <span x-show="lang === 'ar'" x-cloak>كل ما سبق + تخصيص كامل</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-iron-red shrink-0 mr-2 rtl:mr-0 rtl:ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span x-show="lang === 'en'">All-day WhatsApp access</span>
+                            <span x-show="lang === 'ar'" x-cloak>تواصل واتساب متاح طول اليوم</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-iron-red shrink-0 mr-2 rtl:mr-0 rtl:ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span x-show="lang === 'en'">Weekly video call</span>
+                            <span x-show="lang === 'ar'" x-cloak>مكالمة فيديو أسبوعية</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-iron-red shrink-0 mr-2 rtl:mr-0 rtl:ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span x-show="lang === 'en'">Immediate adjustments</span>
+                            <span x-show="lang === 'ar'" x-cloak>تعديل تمارين فوري</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-iron-red shrink-0 mr-2 rtl:mr-0 rtl:ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span x-show="lang === 'en'">Technique correction</span>
+                            <span x-show="lang === 'ar'" x-cloak>تصحيح التكنيك</span>
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/201552526040?text=Hello,%20I%20am%20interested%20in%20the%20VIP%20Package" target="_blank" class="block w-full py-3 text-center bg-iron-red hover:bg-red-700 text-white rounded-lg font-bold transition-colors relative z-10 shadow-[0_0_10px_rgba(255,0,0,0.5)]">
+                        <span x-show="lang === 'en'">Go VIP</span>
+                        <span x-show="lang === 'ar'" x-cloak>اشترك في VIP</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FAQ Section -->
+    <section id="faq" class="py-20 dark:bg-iron-black bg-white transition-colors" x-data="{ activeAccordion: null }">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black uppercase">
+                    <span x-show="lang === 'en'">Frequently Asked <span class="text-iron-red">Questions</span></span>
+                    <span x-show="lang === 'ar'" x-cloak>الأسئلة <span class="text-iron-red">الشائعة</span></span>
+                </h2>
+                <div class="w-24 h-1 bg-iron-red mx-auto mt-4 rounded"></div>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Q1 -->
+                <div class="border border-gray-200 dark:border-iron-gray rounded-lg overflow-hidden">
+                    <button @click="activeAccordion = activeAccordion === 1 ? null : 1" class="w-full flex justify-between items-center p-5 bg-gray-50 dark:bg-iron-gray/50 hover:bg-gray-100 dark:hover:bg-iron-gray transition-colors focus:outline-none">
+                        <span class="font-bold text-lg text-left rtl:text-right">
+                            <span x-show="lang === 'en'">Do I need a gym?</span>
+                            <span x-show="lang === 'ar'" x-cloak>هل أحتاج للاشتراك في جيم؟</span>
+                        </span>
+                        <svg :class="activeAccordion === 1 ? 'transform rotate-180 text-iron-red' : ''" class="w-5 h-5 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div x-show="activeAccordion === 1" x-collapse x-cloak>
+                        <div class="p-5 border-t border-gray-200 dark:border-iron-gray text-gray-600 dark:text-gray-300">
+                            <span x-show="lang === 'en'">We customize based on your available equipment, home or gym.</span>
+                            <span x-show="lang === 'ar'" x-cloak>نقوم بتصميم البرنامج بناءً على الأدوات المتاحة لك، سواء في الجيم أو المنزل.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="border border-gray-200 dark:border-iron-gray rounded-lg overflow-hidden">
+                    <button @click="activeAccordion = activeAccordion === 2 ? null : 2" class="w-full flex justify-between items-center p-5 bg-gray-50 dark:bg-iron-gray/50 hover:bg-gray-100 dark:hover:bg-iron-gray transition-colors focus:outline-none">
+                        <span class="font-bold text-lg text-left rtl:text-right">
+                            <span x-show="lang === 'en'">Is the diet restrictive?</span>
+                            <span x-show="lang === 'ar'" x-cloak>هل النظام الغذائي قاسي؟</span>
+                        </span>
+                        <svg :class="activeAccordion === 2 ? 'transform rotate-180 text-iron-red' : ''" class="w-5 h-5 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div x-show="activeAccordion === 2" x-collapse x-cloak>
+                        <div class="p-5 border-t border-gray-200 dark:border-iron-gray text-gray-600 dark:text-gray-300">
+                            <span x-show="lang === 'en'">No, we focus on flexible dieting with many food alternatives.</span>
+                            <span x-show="lang === 'ar'" x-cloak>لا، نحن نركز على مرونة الدايت (Flexible Dieting) مع توفير بدائل متعددة للأكل.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="border border-gray-200 dark:border-iron-gray rounded-lg overflow-hidden">
+                    <button @click="activeAccordion = activeAccordion === 3 ? null : 3" class="w-full flex justify-between items-center p-5 bg-gray-50 dark:bg-iron-gray/50 hover:bg-gray-100 dark:hover:bg-iron-gray transition-colors focus:outline-none">
+                        <span class="font-bold text-lg text-left rtl:text-right">
+                            <span x-show="lang === 'en'">How do we communicate?</span>
+                            <span x-show="lang === 'ar'" x-cloak>كيف يتم التواصل؟</span>
+                        </span>
+                        <svg :class="activeAccordion === 3 ? 'transform rotate-180 text-iron-red' : ''" class="w-5 h-5 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div x-show="activeAccordion === 3" x-collapse x-cloak>
+                        <div class="p-5 border-t border-gray-200 dark:border-iron-gray text-gray-600 dark:text-gray-300">
+                            <span x-show="lang === 'en'">Mostly via WhatsApp, depending on the package you choose.</span>
+                            <span x-show="lang === 'ar'" x-cloak>التواصل الأساسي يكون عبر واتساب، وتختلف سرعة الرد والمتابعة حسب الباقة المختارة.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Footer & Contact -->
+    <footer class="bg-gray-900 dark:bg-black py-12 border-t border-gray-800">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-black text-white mb-6">
+                <span x-show="lang === 'en'">Ready to transform?</span>
+                <span x-show="lang === 'ar'" x-cloak>مستعد لتبدأ التغيير؟</span>
+            </h2>
+            <a href="https://wa.me/201552526040" target="_blank" class="inline-flex items-center justify-center bg-green-600 hover:bg-green-700 text-white font-bold text-lg py-4 px-8 rounded-full transition-all duration-300 shadow-[0_0_15px_rgba(34,197,94,0.4)] mb-8 transform hover:scale-105">
+                <svg class="w-6 h-6 mr-2 rtl:mr-0 rtl:ml-2" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564c.173.087.289.129.332.202.043.073.043.423-.101.827z"></path></svg>
+                <span x-show="lang === 'en'">Message Us on WhatsApp</span>
+                <span x-show="lang === 'ar'" x-cloak>تواصل معنا عبر واتساب</span>
+            </a>
+            
+            <p class="text-gray-400 text-lg mb-8 font-semibold">
+                01552526040
+            </p>
+
+            <div class="border-t border-gray-800 pt-8 text-gray-500 text-sm">
+                &copy; <span x-text="new Date().getFullYear()"></span> IronPulse. 
+                <span x-show="lang === 'en'">All rights reserved.</span>
+                <span x-show="lang === 'ar'" x-cloak>جميع الحقوق محفوظة.</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
